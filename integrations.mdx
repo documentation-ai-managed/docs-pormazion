@@ -1,0 +1,148 @@
+---
+title: Integrations and Extensions
+description: Connect PORMAZION with third-party tools to enhance your documentation workflow.
+---
+
+## Overview
+
+PORMAZION supports seamless integrations with popular third-party services, webhooks for real-time notifications, and a robust API for custom extensions. You can also export your documentation for backups or migration and import content from other platforms. These features extend your workflow beyond the core platform.
+
+<Callout kind="info">
+  Review your plan's integration limits in the dashboard before enabling multiple connections.
+</Callout>
+
+## Supported Integrations
+
+Connect PORMAZION to tools you already use. Start by navigating to the Integrations section in your dashboard at `https://dashboard.example.com/integrations`.
+
+<Columns cols={3}>
+  <Card title="GitHub" icon="github" href="https://github.com" target="_blank">
+    Sync repositories and automatically generate docs from code.
+  </Card>
+  <Card title="Slack" icon="message-circle" href="https://slack.com" target="_blank">
+    Receive notifications for doc updates and mentions.
+  </Card>
+  <Card title="Zapier" icon="zap" href="https://zapier.com" target="_blank">
+    Build no-code automations with 5000+ apps.
+  </Card>
+</Columns>
+
+## Setting Up Webhooks
+
+Webhooks notify external services about events like doc publishes or comments. Follow these steps to configure one.
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    Go to `https://dashboard.example.com/settings/webhooks` and click "New Webhook".
+  </Step>
+  <Step title="Configure Events" icon="settings">
+    Select events such as `doc.published` or `comment.added`.
+  </Step>
+  <Step title="Add Endpoint" icon="link">
+    Enter your endpoint URL, e.g., `https://your-webhook-url.com/pormazion`.
+  </Step>
+  <Step title="Test and Save" icon="check-circle">
+    Send a test payload and save the webhook.
+  </Step>
+</Steps>
+
+Verify payloads using this example:
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  const response = await fetch('https://your-webhook-url.com/pormazion', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      event: 'doc.published',
+      doc_id: 'doc_123',
+      url: 'https://docs.example.com/doc-123'
+    })
+  });
+  ```
+  ```python
+  import requests
+  payload = {
+    'event': 'doc.published',
+    'doc_id': 'doc_123',
+    'url': 'https://docs.example.com/doc-123'
+  }
+  requests.post('https://your-webhook-url.com/pormazion', json=payload)
+  ```
+</CodeGroup>
+
+<ParamField path="event" param-type="string" required="true">
+  The event type that triggered the webhook.
+</ParamField>
+
+<ParamField path="doc_id" param-type="string" required="false">
+  ID of the affected document.
+</ParamField>
+
+## API Access for Custom Extensions
+
+Build custom tools using PORMAZION's REST API at `https://api.example.com/v1`. Authenticate with your API key from the dashboard.
+
+<Callout kind="tip">
+  Store your API key securely as an environment variable: `PORMAZION_API_KEY`.
+</Callout>
+
+Example: Fetch your documents.
+
+<Request tabs="cURL,JavaScript">
+  ```bash
+  curl -X GET https://api.example.com/v1/docs \
+    -H "Authorization: Bearer YOUR_API_KEY"
+  ```
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/docs', {
+    headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` }
+  });
+  const docs = await response.json();
+  ```
+</Request>
+
+<Response tabs="200">
+  ```json
+  {
+    "docs": [
+      {
+        "id": "doc_123",
+        "title": "Getting Started",
+        "updated_at": "2024-10-15T10:00:00Z"
+      }
+    ]
+  }
+  ```
+</Response>
+
+## Export and Import Options
+
+Export your docs in multiple formats or import from Markdown files.
+
+<Tabs>
+  <Tab title="Export" icon="download">
+    From the dashboard, select "Export" and choose JSON or Markdown.
+    
+    ```bash
+    curl -X POST https://api.example.com/v1/export \
+      -H "Authorization: Bearer YOUR_API_KEY" \
+      -d '{"format": "markdown"}'
+    ```
+  </Tab>
+  <Tab title="Import" icon="upload">
+    Upload files via dashboard or API.
+    
+    ```bash
+    curl -X POST https://api.example.com/v1/import \
+      -H "Authorization: Bearer YOUR_API_KEY" \
+      -F "file=@docs.md"
+    ```
+  </Tab>
+</Tabs>
+
+<Expandable title="Advanced: Bulk Operations" default-open="false">
+  For large imports, use the bulk endpoint with zip archives. Limit: 100MB per request.
+</Expandable>
+
+These integrations streamline your documentation process. Explore the [Quickstart](/quickstart) for initial setup if needed.

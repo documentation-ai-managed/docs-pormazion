@@ -1,0 +1,117 @@
+---
+title: Introduction to PORMAZION
+description: Discover PORMAZION, the default documentation space for organizing and managing your project documentation efficiently.
+---
+
+## Overview
+
+PORMAZION provides a centralized space to create, organize, and manage all your project documentation. You build comprehensive docs sites with Markdown and MDX support, version control, and seamless collaboration. Start organizing your knowledge base today without complex setups.
+
+## Key Features
+
+PORMAZION simplifies documentation workflows with powerful tools designed for teams and solo developers.
+
+<Columns cols={3}>
+  <Card title="Markdown & MDX Support" icon="edit-3" href="#markdown-support">
+    Write docs using familiar Markdown syntax enhanced with interactive MDX components like tabs and steps.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#versioning">
+    Track changes, maintain history, and roll back versions effortlessly for your documentation.
+  </Card>
+  <Card title="Search & Navigation" icon="search" href="#search">
+    Full-text search and intuitive navigation keep your content discoverable.
+  </Card>
+</Columns>
+
+<Columns cols={2}>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Invite team members, review changes, and collaborate in real-time.
+  </Card>
+  <Card title="Custom Themes" icon="palette" href="#themes">
+    Apply your brand colors like `#3B82F6` and customize layouts.
+  </Card>
+</Columns>
+
+## Quick Start
+
+Get up and running with PORMAZION in minutes.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Sign up at `https://dashboard.example.com` using your email or GitHub account.
+  </Step>
+  <Step title="New Project" icon="plus">
+    Click "New Project" and name it, such as "My App Docs".
+  </Step>
+  <Step title="Add First Doc" icon="file-plus">
+    Create `introduction.mdx` and start writing.
+  </Step>
+  <Step title="Publish" icon="globe">
+    Preview and publish your site instantly.
+  </Step>
+</Steps>
+
+Here is a simple example of your first MDX document:
+
+<CodeGroup tabs="MDX,Bash">
+  ```mdx
+  ---
+  title: Welcome
+  ---
+
+  ## Hello World
+
+  Welcome to PORMAZION!
+  ```
+  ```bash
+  # Create and edit your file
+  mkdir my-docs
+  cd my-docs
+  echo "---
+  title: Welcome
+  ---
+  
+  ## Hello World" > introduction.mdx
+  ```
+</CodeGroup>
+
+<Callout kind="tip">
+  Use the dashboard preview to test components like `<Steps>` and `<Tabs>` before publishing.
+</Callout>
+
+## Quick Navigation
+
+Jump to essential resources:
+
+<Columns cols={3}>
+  <Card title="Quickstart Guide" icon="zap" href="/quickstart">
+    Follow step-by-step setup for your first project.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your docs with API keys and tokens.
+  </Card>
+  <Card title="Changelog" icon="git-commit" href="/changelog">
+    Stay updated with the latest releases.
+  </Card>
+</Columns>
+
+## Advanced Customization
+
+<Expandable title="Markdown Support Details" default-open="true">
+  PORMAZION supports extended syntax including fenced code blocks, tables, and embedded components.
+
+  ```javascript
+  // Example interactive code
+  const docs = {
+    title: "PORMAZION",
+    features: ["MDX", "Search", "Themes"]
+  };
+  console.log(docs);
+  ```
+</Expandable>
+
+<Expandable title="Integrate with Your Workflow">
+  Connect to GitHub for automatic deployments or use webhooks at `https://your-webhook-url.com/webhook`.
+</Expandable>
+
+Ready to build? Head to the [Quickstart](/quickstart) for hands-on guidance.

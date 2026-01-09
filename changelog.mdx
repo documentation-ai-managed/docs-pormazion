@@ -1,0 +1,137 @@
+---
+title: Changelog
+description: Track the latest updates, new features, and improvements in PORMAZION.
+---
+
+## Recent Updates
+
+Stay informed about PORMAZION's evolution. You receive automatic notifications for major releases through your dashboard at `https://dashboard.example.com`. Review the changes below to understand new capabilities and required actions.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Added real-time collaboration for documentation pages, allowing multiple users to edit simultaneously.
+- Introduced version pinning, so you pin specific doc versions for stable references.
+- New export options including PDF and Markdown bundles with custom branding.
+
+## Improvements
+
+- Enhanced search with fuzzy matching and full-text indexing across all projects.
+- Optimized page load times by `>40%` through lazy loading of embedded components.
+
+## Bug Fixes
+
+- Fixed sync issues when editing docs via the API at `https://api.example.com/v1/docs`.
+- Resolved markdown rendering glitches for nested lists and tables.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Integrated webhook support for custom workflows on doc updates.
+- Added template gallery with pre-built structures for API docs and changelogs.
+
+## Improvements
+
+- UI refresh with your brand color `#3B82F6` for primary buttons and accents.
+- Better mobile responsiveness for editing on tablets and phones.
+
+## Bug Fixes
+
+- Corrected permission errors in shared project access.
+- Improved error handling for invalid YAML frontmatter.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core documentation workspace with MDX support and component library.
+- API endpoints for programmatic doc management at `https://api.example.com/docs`.
+- Full-text search and tagging system.
+
+## Breaking Changes
+
+- Updated authentication to require `{API_KEY}` headers instead of query params.
+
+</Update>
+
+## Upcoming Changes
+
+PORMAZION continues to evolve based on your feedback. Here are key areas of focus.
+
+<Columns cols={2}>
+  <Card title="AI Assistance" icon="zap" href="/docs/ai-features">
+    Coming soon: AI-powered content generation and summaries.
+  </Card>
+  <Card title="Advanced Analytics" icon="bar-chart-3" href="/docs/analytics">
+    Track doc views, edits, and engagement metrics.
+  </Card>
+  <Card title="Git Sync" icon="git-branch" href="/docs/git-integration">
+    Two-way sync with GitHub repositories.
+  </Card>
+  <Card title="Custom Domains" icon="globe" href="/docs/domains">
+    Host docs on your domain with SSL.
+  </Card>
+</Columns>
+
+## Stay Updated
+
+<Callout kind="tip">
+  Subscribe to updates to never miss a release. Visit your profile at `https://dashboard.example.com/profile/notifications`.
+</Callout>
+
+Follow these steps to set up notifications:
+
+<Steps>
+  <Step title="Enable Email Alerts" icon="mail">
+    Go to Settings > Notifications and toggle email updates.
+  </Step>
+  <Step title="Add Webhook" icon="webhook">
+    
+    ```javascript
+    POST https://api.example.com/v1/webhooks
+    {
+      "url": "https://your-webhook-url.com/pormazion",
+      "events": ["release", "feature"]
+    }
+    ```
+    
+  </Step>
+  <Step title="Follow on GitHub" icon="github">
+    Star the repo at `https://github.com/pormazion/docs` for release notes.
+  </Step>
+</Steps>
+
+## Contribute to Releases
+
+<Expandable title="How to Submit Feedback" default-open="true">
+  Use the feedback form in your dashboard or open issues on GitHub. Your input shapes future updates.
+</Expandable>
+
+<Tabs>
+  <Tab title="API Integration" icon="code">
+    Integrate changelog checks into your CI:
+    
+    <CodeGroup tabs="JavaScript,Bash">
+      ```javascript
+      const response = await fetch('https://api.example.com/v1/releases/latest', {
+        headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` }
+      });
+      const latest = await response.json();
+      console.log(latest.version);
+      ```
+      ```bash
+      curl -H "Authorization: Bearer $YOUR_API_KEY" \
+        https://api.example.com/v1/releases/latest
+      ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Dashboard View" icon="monitor">
+    View changelogs directly in `https://dashboard.example.com/changelog`.
+  </Tab>
+</Tabs>

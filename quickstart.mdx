@@ -1,0 +1,160 @@
+---
+title: Getting Started with PORMAZION
+description: Set up your PORMAZION account and create your first documentation space in just a few steps.
+---
+
+## Prerequisites
+
+Before you begin, ensure you have:
+
+- A modern web browser like Chrome, Firefox, or Safari
+- An email address for account verification
+- Access to `https://app.pormazion.com`
+
+<Callout kind="info">
+
+PORMAZION works best on desktop browsers. Mobile support is available but limited for editing.
+
+</Callout>
+
+## Create Your Account and Log In
+
+Sign up for PORMAZION in under a minute. Choose your preferred method.
+
+<Tabs>
+  <Tab title="Email" icon="mail">
+
+Follow these steps to create an account using email.
+
+<Steps>
+  <Step title="Visit the Site" icon="globe">
+    Navigate to `https://app.pormazion.com/signup`.
+  </Step>
+  <Step title="Enter Details" icon="user">
+    Provide your email, name, and a strong password.
+  </Step>
+  <Step title="Verify Email" icon="check-circle">
+    Check your inbox and click the verification link.
+  </Step>
+  <Step title="Log In" icon="log-in">
+    Return to the login page and sign in with your credentials.
+  </Step>
+</Steps>
+
+  </Tab>
+  <Tab title="Google SSO" icon="google">
+
+Use Google for instant login.
+
+<Steps>
+  <Step title="Visit the Site" icon="globe">
+    Go to `https://app.pormazion.com/login`.
+  </Step>
+  <Step title="Select Google" icon="google">
+    Click the "Continue with Google" button.
+  </Step>
+  <Step title="Authorize" icon="shield">
+    Grant permissions to PORMAZION.
+  </Step>
+</Steps>
+
+  </Tab>
+</Tabs>
+
+## Create Your First Documentation Space
+
+Once logged in, set up your project space.
+
+<Steps>
+  <Step title="New Space" icon="plus">
+    Click the "New Space" button in the top-right dashboard.
+  </Step>
+  <Step title="Name It" icon="edit-3">
+    Enter a name like "My Project Docs" and select a color (#3B82F6 for branding).
+  </Step>
+  <Step title="Customize Settings" icon="settings">
+    Add a description and set visibility to "Private" or "Public".
+  </Step>
+  <Step title="Create" icon="check">
+    Click "Create Space" to generate your documentation hub.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+
+Spaces organize your docs like folders. Create one per project.
+
+</Callout>
+
+## Basic Interface Tour
+
+PORMAZION's interface is intuitive. Explore these key areas:
+
+<Columns cols={3}>
+  <Card title="Sidebar Navigation" icon="menu" horizontal>
+    Access spaces, pages, and settings. Use search for quick navigation.
+  </Card>
+  <Card title="Editor Panel" icon="edit-3" horizontal>
+    Write in Markdown or MDX. Preview changes live.
+  </Card>
+  <Card title="Publish Menu" icon="globe" horizontal>
+    Deploy pages, manage versions, and share links.
+  </Card>
+</Columns>
+
+## Initial Project Setup
+
+Add your first page with a simple MDX example.
+
+<Steps>
+  <Step title="Add Page" icon="file-plus">
+    In your space, click "New Page" and name it "Introduction".
+  </Step>
+  <Step title="Add Content" icon="edit-3">
+
+Use this starter MDX:
+
+<CodeGroup tabs="MDX,YAML">
+````mdx
+---
+title: Welcome
+description: Your project home.
+---
+
+## Hello World
+
+Welcome to PORMAZION!
+````
+````yaml
+---
+title: Welcome
+description: Your project home.
+---
+````
+</CodeGroup>
+
+  </Step>
+  <Step title="Preview & Publish" icon="eye">
+    Preview the page, then click "Publish" to go live.
+  </Step>
+</Steps>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your spaces with API keys and webhooks.
+  </Card>
+  <Card title="Advanced Editing" icon="code" href="/configuration">
+    Customize themes and integrate components.
+  </Card>
+</Columns>
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+
+- **Login fails?** Clear browser cache or try incognito mode.
+- **Space not visible?** Check permissions in settings.
+
+</Expandable>
+
+Congratulations! You now have a working PORMAZION documentation space. Explore more features to build comprehensive docs.

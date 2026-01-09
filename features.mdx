@@ -1,0 +1,122 @@
+---
+title: Core Features of PORMAZION
+description: Explore the essential tools and capabilities for managing and organizing project documentation.
+---
+
+## Overview
+
+PORMAZION provides powerful tools to streamline your project documentation. You organize content into spaces, documents, and nested pages with intuitive hierarchy. Collaborate in real-time, customize appearances, and leverage advanced search with version history to maintain accuracy.
+
+<Columns cols={2}>
+  <Card title="Organize Easily" icon="folder" href="#document-organization">
+    Build nested structures for complex projects.
+  </Card>
+  <Card title="Collaborate Seamlessly" icon="users" href="#collaboration">
+    Edit together with live updates.
+  </Card>
+  <Card title="Customize Spaces" icon="palette" href="#customization">
+    Tailor themes and layouts.
+  </Card>
+  <Card title="Search & Track Changes" icon="search" href="#search-version">
+    Find content fast and revert anytime.
+  </Card>
+</Columns>
+
+## Document Organization and Hierarchy
+
+Create a clear structure for your documentation using spaces as top-level containers. Within spaces, add documents and nest pages indefinitely. This mirrors your project's architecture, making navigation intuitive.
+
+```mermaid
+graph TD
+    A[PORMAZION Space] --> B[Project Docs]
+    B --> C[API Reference]
+    C --> D[Endpoints]
+    D --> E[Users API]
+    B --> F[User Guide]
+    F --> G[Quickstart]
+```
+
+<Callout kind="tip">
+  Start with a single space per project to avoid fragmentation. Use the hierarchy view to drag and drop pages.
+</Callout>
+
+<Steps>
+  <Step title="Create a Space" icon="plus">
+    Navigate to your dashboard and select "New Space".
+  </Step>
+  <Step title="Add Documents" icon="file">
+    Inside the space, click "New Document" and nest pages as needed.
+  </Step>
+  <Step title="Reorder Hierarchy" icon="move">
+    Use drag-and-drop in the sidebar to adjust structure.
+  </Step>
+</Steps>
+
+## Collaboration and Editing Tools
+
+Invite team members to co-edit documents in real-time. PORMAZION supports simultaneous edits, comments, and @mentions. Track who changed what with inline history.
+
+<Tabs>
+  <Tab title="Real-time Editing" icon="edit-3">
+    Multiple users see changes instantly, like Google Docs.
+  </Tab>
+  <Tab title="Comments & Mentions" icon="message-circle">
+    Add threaded discussions without altering content.
+  </Tab>
+  <Tab title="Permissions" icon="shield">
+    Set roles: viewer, editor, admin per space.
+  </Tab>
+</Tabs>
+
+## Customization Options for Spaces
+
+Tailor your spaces with themes, logos, and custom CSS. Configure via a simple JSON file or UI settings.
+
+<CodeGroup tabs="JSON,UI">
+  ```json
+  {
+    "theme": {
+      "primaryColor": "#3B82F6",
+      "logoUrl": "https://your-logo.com/logo.png"
+    },
+    "sidebar": {
+      "collapsed": false,
+      "showIcons": true
+    }
+  }
+  ```
+  ```yaml
+  theme:
+    primaryColor: "#3B82F6"
+  sidebar:
+    collapsed: false
+  ```
+</CodeGroup>
+
+<Expandable title="Advanced CSS Customization" default-open="false">
+  Inject custom styles:
+
+  ````css
+  .custom-header {
+    background: linear-gradient(135deg, #3B82F6, #1D4ED8);
+    color: white;
+  }
+  ````
+</Expandable>
+
+## Search and Version Control
+
+PORMAZION's full-text search indexes all content instantly. Filter by space, author, or date. Version control lets you revert to any snapshot.
+
+| Feature | Description | Benefit |
+|---------|-------------|---------|
+| Global Search | `<100ms` results across all spaces | Find anything fast |
+| Version History | Unlimited snapshots | Rollback errors easily |
+| Diff View | Side-by-side changes | Review edits precisely |
+| Branching | Experimental edits without risk | Test changes safely |
+
+<Callout kind="success">
+  Enable versioning on all spaces to protect against accidental overwrites.
+</Callout>
+
+Integrate these features to build a robust documentation hub. Start organizing your first space today.
